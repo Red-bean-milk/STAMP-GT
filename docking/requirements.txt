@@ -1,0 +1,9 @@
+# Python packages used by the BACE representative docking workflow.
+# Install command-line Open Babel separately with conda when possible:
+# conda install -c conda-forge openbabel meeko vina rdkit
+numpy
+pandas
+torch
+rdkit
+meeko
+vina

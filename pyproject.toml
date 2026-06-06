@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stampgt"
+version = "0.1.0"
+description = "Hierarchical atom-fragment molecular pretraining and standard-protocol downstream evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+  "torch==2.5.1",
+  "rdkit==2025.09.4",
+  "pandas==2.3.3",
+  "numpy==1.26.4",
+  "scikit-learn==1.7.2",
+  "PyYAML==6.0.2",
+  "tqdm==4.67.1",
+  "lmdb==1.8.1",
+  "tensorboard==2.20.0",
+]
+
+[project.scripts]
+stampgt = "stampgt.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["stampgt*"]

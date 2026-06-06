@@ -1,0 +1,103 @@
+{
+  "mode": "pretrain",
+  "seed": 42,
+  "device": "cuda",
+  "output_dir": "outputs/pretrain/gin_learned_cross",
+  "data": {
+    "source_type": "graph_lmdb",
+    "source_path": "data/pretraining_graph_cache",
+    "raw_source_path": "data/pretraining_lmdb.tar.gz",
+    "lmdb_datasets": [
+      "pretraining_main_5m_hac_le_36.lmdb"
+    ],
+    "extract_root": "outputs/pretraining_staging",
+    "graph_cache_root": "outputs/graph_cache",
+    "graph_cache_fallback_root": "outputs/graph_cache",
+    "graph_cache_build_workers": 8,
+    "graph_cache_compression_level": 1,
+    "max_samples": null,
+    "split": {
+      "type": "scaffold",
+      "seed": 42,
+      "val_ratio": 0.01,
+      "manifest_path": "data/pretraining_split_manifest.json",
+      "source_path": "data/pretraining_lmdb.tar.gz",
+      "extract_root": "outputs/pretraining_staging"
+    }
+  },
+  "model": {
+    "hidden_dim": 300,
+    "context_layers": 5,
+    "target_layers": 1,
+    "fragment_insert_layers": [
+      2,
+      3
+    ],
+    "fragment_gnn_layers": 2,
+    "predictor_gnn_layers": 1,
+    "projector_hidden_dims": [
+      300,
+      300
+    ],
+    "alpha": 0.5,
+    "representation_loss_type": "euclidean",
+    "node_loss_normalize": false,
+    "fragment_loss_normalize": false,
+    "node_scale_loss_enabled": false,
+    "node_scale_loss_weight": 0.0,
+    "readout_type": "mean",
+    "node_degree_encoding_enabled": false,
+    "node_degree_max_bucket": 8,
+    "fragment_degree_encoding_enabled": false,
+    "fragment_degree_max_bucket": 8,
+    "spatial_pos_encoding_enabled": false,
+    "max_shortest_path_distance": 8,
+    "fragment_spatial_pos_encoding_enabled": false,
+    "fragment_max_shortest_path_distance": 4,
+    "atom_only_enabled": false,
+    "backbone_gnn_type": "gin",
+    "fragment_gnn_type": "gin",
+    "predictor_gnn_type": "gin",
+    "interaction_type": "cross_attention",
+    "node_predictor_input_mask_mode": "learned_token",
+    "cross_attn_num_heads": 6,
+    "cross_attn_dropout": 0.1,
+    "cross_attn_ffn_hidden_dim": 600,
+    "cross_attn_use_layernorm": true,
+    "cross_attn_directions": "both"
+  },
+  "training": {
+    "batch_size": 2560,
+    "epochs": 10,
+    "learning_rate": 0.0001,
+    "ema": 0.996,
+    "mask_ratio": 0.35,
+    "node_mask_ratio": 0.35,
+    "fragment_mask_ratio": 0.35,
+    "train_mask_policy": "random",
+    "val_mask_policy": "deterministic",
+    "validation_mask_seed": 42,
+    "num_workers": 4,
+    "pin_memory": true,
+    "persistent_workers": true,
+    "prefetch_factor": 2,
+    "shuffle_buffer_size": 10000,
+    "save_every_epochs": 1,
+    "save_epoch_checkpoints": true,
+    "save_best_train_total_loss_checkpoint": true,
+    "save_best_val_total_loss_checkpoint": true,
+    "save_best_total_loss_checkpoint": true,
+    "tensorboard": true,
+    "grad_clip_norm": 2.0,
+    "diagnostic_metrics": true,
+    "optimizer": {
+      "type": "adamw",
+      "weight_decay": 0.01
+    },
+    "scheduler": {
+      "type": "warmup_cosine",
+      "warmup_ratio": 0.1,
+      "min_lr_ratio": 0.1
+    }
+  }
+}

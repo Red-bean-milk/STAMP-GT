@@ -1,0 +1,23 @@
+{
+  "representative_id": "bace_representative_molecule",
+  "description": "Representative molecule selected from the BACE test split for docking visualization.",
+  "dataset": "BACE",
+  "bace_row_index": 384,
+  "split_seed": 0,
+  "split": "test",
+  "smiles": "Fc1ncccc1-c1cc(ccc1)C1(N=C(N)N(C)C1=O)c1cn(nc1)CCCC",
+  "canonical_smiles": "CCCCn1cc(C2(c3cccc(-c4cccnc4F)c3)N=C(N)N(C)C2=O)cn1",
+  "true_label": 1,
+  "prediction_logit": 6.149876594543457,
+  "predicted_probability": 0.9978708028793335,
+  "predicted_class": 1,
+  "correct": true,
+  "confidence": 0.9978708028793335,
+  "heavy_atoms": 30,
+  "rotatable_bonds": 6,
+  "model": "Structural GT + learnable mask token + atom-fragment cross-attention",
+  "readout": "mean",
+  "checkpoint_selection": "best validation checkpoint from the BACE downstream fold used for this docking case",
+  "ligand_sdf": "inputs/bace_representative_molecule.sdf",
+  "atom_mapping_csv": "inputs/bace_representative_atom_mapping.csv"
+}

@@ -1,0 +1,11 @@
+.pytest_cache/
+__pycache__/
+*.pyc
+outputs/
+runs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+!docking/checkpoints/
+!docking/checkpoints/bace_representative_structural_gt_downstream_best.pt

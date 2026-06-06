@@ -1,0 +1,76 @@
+{
+  "mode": "finetune",
+  "seed": 0,
+  "device": "cuda",
+  "output_dir": "outputs/finetune_standard_mean/gin_zero_mean/lipophilicity/fold_0",
+  "pretrained_checkpoint": "${PRETRAINED_CHECKPOINT}",
+  "data": {
+    "csv_path": "data/moleculenet/lipophilicity.csv",
+    "smiles_column": "smiles",
+    "target_columns": [
+      "exp"
+    ],
+    "max_samples": null
+  },
+  "model": {
+    "hidden_dim": 300,
+    "context_layers": 5,
+    "target_layers": 1,
+    "fragment_insert_layers": [
+      2,
+      3
+    ],
+    "fragment_gnn_layers": 2,
+    "predictor_gnn_layers": 1,
+    "projector_hidden_dims": [
+      300,
+      300
+    ],
+    "alpha": 0.5,
+    "representation_loss_type": "euclidean",
+    "node_loss_normalize": false,
+    "fragment_loss_normalize": false,
+    "node_scale_loss_enabled": false,
+    "node_scale_loss_weight": 0.0,
+    "readout_type": "mean",
+    "node_degree_encoding_enabled": false,
+    "node_degree_max_bucket": 8,
+    "fragment_degree_encoding_enabled": false,
+    "fragment_degree_max_bucket": 8,
+    "spatial_pos_encoding_enabled": false,
+    "max_shortest_path_distance": 8,
+    "fragment_spatial_pos_encoding_enabled": false,
+    "fragment_max_shortest_path_distance": 4,
+    "atom_only_enabled": false,
+    "backbone_gnn_type": "gin",
+    "fragment_gnn_type": "gin",
+    "predictor_gnn_type": "gin",
+    "interaction_type": "pooling_mlp",
+    "node_predictor_input_mask_mode": "zero"
+  },
+  "split": {
+    "type": "standard_scaffold_balanced",
+    "seed": 0,
+    "fold_index": 0,
+    "num_folds": 5,
+    "train": 0.8,
+    "valid": 0.1,
+    "test": 0.1,
+    "ensure_nonempty": false
+  },
+  "evaluation": {
+    "protocol": "standard"
+  },
+  "task": {
+    "type": "regression"
+  },
+  "training": {
+    "batch_size": 32,
+    "epochs": 25,
+    "learning_rate": 0.0001,
+    "num_workers": 2,
+    "pin_memory": false,
+    "persistent_workers": false,
+    "tensorboard": true
+  }
+}

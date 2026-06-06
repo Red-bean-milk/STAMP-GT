@@ -1,0 +1,10 @@
+torch==2.5.1
+rdkit==2025.09.4
+pandas==2.3.3
+numpy==1.26.4
+scikit-learn==1.7.2
+PyYAML==6.0.2
+tqdm==4.67.1
+lmdb==1.8.1
+tensorboard==2.20.0
+pytest==8.4.2

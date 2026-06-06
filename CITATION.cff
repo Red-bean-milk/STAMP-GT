@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+title: STAMP-GT
+message: If you use this software, please cite this repository and the methodological reference listed below.
+authors:
+  - family-names: Contributors
+    given-names: STAMP-GT
+year: 2026
+license: MIT
+references:
+  - type: article
+    title: Hierarchical Molecular Representation Learning via Fragment-Based Self-Supervised Embedding Prediction
+    authors:
+      - family-names: Wu
+        given-names: J.
+      - family-names: Ma
+        given-names: H.
+      - family-names: Guo
+        given-names: Z.
+      - family-names: Vo
+        given-names: T. V.
+      - family-names: Leong
+        given-names: T. Y.
+    year: 2026
+    doi: 10.48550/arXiv.2602.20344
+    url: https://arxiv.org/abs/2602.20344
+  - type: article
+    title: Self-Supervised Graph Transformer on Large-Scale Molecular Data
+    authors:
+      - family-names: Rong
+        given-names: Y.
+      - family-names: Bian
+        given-names: Y.
+      - family-names: Xu
+        given-names: T.
+      - family-names: Xie
+        given-names: W.
+      - family-names: Wei
+        given-names: Y.
+      - family-names: Huang
+        given-names: W.
+      - family-names: Huang
+        given-names: J.
+    year: 2020
+    collection-title: Advances in Neural Information Processing Systems
+    volume: 33
+  - type: software
+    title: GROVER
+    authors:
+      - name: Tencent AI Lab
+    year: 2021
+    license: MIT
+    repository-code: https://github.com/tencent-ailab/grover
