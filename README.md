@@ -11,7 +11,9 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-The six downstream MoleculeNet-style datasets used by the released experiments are included under `data/moleculenet/`. Large pretraining LMDB files, graph caches, checkpoints, and result archives are intentionally not bundled.
+## Data
+
+The six downstream datasets are included under `data/moleculenet/`. The Git repository includes a fine-tuned BACE checkpoint for docking. Pretraining checkpoints are stored separately.
 
 For downstream reproduction, no additional data preparation is required beyond keeping the included files in place. For large-scale pretraining, download the released 5M LMDB and historical split manifest, then build the required graph cache. See [docs/pretraining_data.md](docs/pretraining_data.md) for download, checksum, cache preparation, and training commands.
 
@@ -26,12 +28,10 @@ python scripts/run_smoke_tests.py
 ## Pretraining
 
 ```bash
-python scripts/run_pretrain.py --config configs/pretrain/structural_gt_learned_cross.yaml
+python scripts/run_pretrain.py --config outputs/pretrain_structural_gt_learned_cross.local.yaml
 ```
 
-The formal pretraining configs are stored in `configs/pretrain/` and indexed by `configs/model_registry.yaml`. The registry includes the original 13 models and three structural/interaction ablations.
-
-Details, five-fold results, and checkpoint download instructions for the three added ablations are in [docs/structural_ablations.md](docs/structural_ablations.md).
+The [model registry](configs/model_registry.yaml) lists all 16 models and links each to its [pretraining configuration](configs/pretrain/). The example above uses the local configuration generated during [data preparation](docs/pretraining_data.md).
 
 ## Standard Mean Downstream Fine-Tuning
 
@@ -78,7 +78,7 @@ STAMP-GT is an independent implementation and extension of hierarchical atom-fra
 - Fold seeds: `0, 1, 2, 3, 4`.
 - Downstream training: 25 epochs, batch size 32, learning rate `1e-4`.
 - Model selection: best downstream validation metric; test metrics are reported only after selection.
-- Formal model coverage: 16 models in `configs/model_registry.yaml`, including three ablations of the full structural Graph Transformer.
+- The same downstream protocol applies to all 16 models.
 - Downstream config coverage: two release examples are stored; the full 480-config matrix is generated on demand.
 
 To reproduce a result table, run the relevant pretraining config, select the checkpoint with the lowest pretraining validation loss, run the matching standard mean downstream configs across all six datasets and five folds, then aggregate test metrics only after validation-based model selection.
