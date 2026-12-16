@@ -11,13 +11,11 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-## Data
-
 The six downstream MoleculeNet-style datasets used by the released experiments are included under `data/moleculenet/`. Large pretraining LMDB files, graph caches, checkpoints, and result archives are intentionally not bundled.
 
-For downstream reproduction, no additional data preparation is required beyond keeping the included files in place. For large-scale pretraining, prepare the LMDB or graph-cache source expected by the selected config and set the paths in `configs/pretrain/*.yaml`.
+For downstream reproduction, no additional data preparation is required beyond keeping the included files in place. For large-scale pretraining, download the released 5M LMDB and historical split manifest, then build the required graph cache. See [docs/pretraining_data.md](docs/pretraining_data.md) for download, checksum, cache preparation, and training commands.
 
-Graph cache support is implemented in `stampgt/data/graph_cache.py`. If a pretraining config uses a graph cache, point `data.source_path` and the split manifest fields to the prepared cache; otherwise the dataset builders construct molecule graphs directly from SMILES inputs.
+Graph cache support is implemented in `stampgt/data/graph_cache.py`. The released large-scale pretraining configs use a graph cache; follow the preparation steps in [docs/pretraining_data.md](docs/pretraining_data.md) to build it from the LMDB and historical split manifest.
 
 ## Smoke Test
 

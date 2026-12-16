@@ -230,9 +230,9 @@ def _build_fingerprint_payload(
         dataset_names=dataset_names,
     )
     semantic_files = [
-        PROJECT_ROOT / "datasets" / "molecule_features.py",
-        PROJECT_ROOT / "datasets" / "fragmentation.py",
-        PROJECT_ROOT / "datasets" / "molecule_dataset.py",
+        PROJECT_ROOT / "data" / "molecule_features.py",
+        PROJECT_ROOT / "data" / "fragmentation.py",
+        PROJECT_ROOT / "data" / "molecule_dataset.py",
     ]
     source_summary = []
     for path in resolved_paths:
