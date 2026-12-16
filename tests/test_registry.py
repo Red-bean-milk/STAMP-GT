@@ -44,10 +44,10 @@ def make_model(cfg, num_tasks=1):
     )
 
 
-def test_registry_has_13_models_and_example_configs():
+def test_registry_has_16_models_and_example_configs():
     model_registry = load_config("configs/model_registry.yaml")
     dataset_registry = load_config("configs/dataset_registry.yaml")
-    assert len(model_registry["models"]) == 13
+    assert len(model_registry["models"]) == 16
     assert len(dataset_registry["datasets"]) == 6
     examples = sorted(Path("configs/finetune_standard_mean").glob("example_*.yaml"))
     assert len(examples) == 2
@@ -86,7 +86,7 @@ def test_generate_finetune_configs_can_create_full_matrix():
             check=True,
             env=env,
         )
-        assert len(list(output_dir.glob("*.yaml"))) == 13 * 6 * 5
+        assert len(list(output_dir.glob("*.yaml"))) == 16 * 6 * 5
 
 
 def test_all_registered_models_instantiate():
@@ -94,6 +94,30 @@ def test_all_registered_models_instantiate():
     for item in model_registry["models"]:
         model = make_model(item["model_config"])
         assert sum(p.numel() for p in model.parameters()) > 0
+
+
+def test_structural_ablations_match_full_model():
+    models = load_config("configs/model_registry.yaml")["models"]
+    full = next(m["model_config"] for m in models if m["model_id"] == "structural_gt_learned_cross")
+    changes = {
+        "structural_gt_wo_atom_se_learned_cross": {
+            "node_degree_encoding_enabled": False,
+            "spatial_pos_encoding_enabled": False,
+        },
+        "structural_gt_wo_fragment_se_learned_cross": {
+            "fragment_degree_encoding_enabled": False,
+            "fragment_spatial_pos_encoding_enabled": False,
+        },
+        "structural_gt_learned_pooling": {"interaction_type": "pooling_mlp"},
+    }
+    assert [item["model_id"] for item in models[13:]] == list(changes)
+    for item in models[13:]:
+        expected = {**full, **changes[item["model_id"]]}
+        if expected["interaction_type"] == "pooling_mlp":
+            expected = {k: v for k, v in expected.items() if not k.startswith("cross_attn_")}
+        config = load_config(item["pretrain_config_path"])
+        assert config["model"] == item["model_config"] == expected
+        assert all(expected[k] == v for k, v in item["structural_encoding"].items())
 
 
 def test_formal_pretrain_learning_rate_protocols():
@@ -112,6 +136,9 @@ def test_formal_pretrain_learning_rate_protocols():
         "structural_gt_learned_cross",
         "structural_gt_spd_only_learned_cross",
         "structural_gt_degree_only_learned_cross",
+        "structural_gt_wo_atom_se_learned_cross",
+        "structural_gt_wo_fragment_se_learned_cross",
+        "structural_gt_learned_pooling",
     }
     atom_only_models = {"atom_only_structural_gt_learned"}
     model_registry = load_config("configs/model_registry.yaml")
@@ -141,9 +168,10 @@ def test_formal_pretrain_learning_rate_protocols():
 
 
 if __name__ == "__main__":
-    test_registry_has_13_models_and_example_configs()
+    test_registry_has_16_models_and_example_configs()
     test_example_finetune_configs_load_and_models_instantiate()
     test_generate_finetune_configs_can_create_full_matrix()
     test_all_registered_models_instantiate()
     test_formal_pretrain_learning_rate_protocols()
+    test_structural_ablations_match_full_model()
     print("test_registry_passed")

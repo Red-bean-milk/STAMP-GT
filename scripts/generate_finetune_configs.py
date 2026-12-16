@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate all 13 model x 6 dataset x 5 fold downstream configs."""
+"""Regenerate all registered model x dataset x fold downstream configs."""
 
 from __future__ import annotations
 
