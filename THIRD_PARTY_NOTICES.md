@@ -12,4 +12,4 @@ License: MIT License
 
 Copyright: Copyright (c) 2021 Tencent AI Lab.
 
-The related implementation has been refactored with neutral `standard` naming and integrated into the STAMP-GT model and training interfaces. Code paths, config names, and generated experiment paths avoid using the upstream project name.
+The adapted protocol is integrated into the STAMP-GT model and training interfaces.

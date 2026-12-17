@@ -19,9 +19,6 @@ gh release download pretraining-data-v1 \
 (cd data && sha256sum -c SHA256SUMS)
 ```
 
-The repository is currently private. GitHub CLI must be authenticated and the
-account must have repository access to download release assets.
-
 ## Prepare the graph cache
 
 The graph-cache preparation command extracts the selected LMDB from the
